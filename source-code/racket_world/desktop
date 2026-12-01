@@ -1,0 +1,11 @@
+#!/bin/sh
+# Starts the desktop, compiling what changed first.
+#   ./desktop --hacker   every module's internals can be redefined live
+dir=$(cd "$(dirname "$0")" && pwd)
+if [ "$1" = "--hacker" ]; then
+  shift
+  exec racket "$dir/hacker.rkt" "$@"
+fi
+raco make "$dir/desktop.rkt" "$dir/apps/all.rkt" "$dir/demo/all.rkt" \
+  "$dir/lang/lang.rkt" "$dir/lang/reader.rkt" || exit 1
+exec racket "$dir/desktop.rkt" "$@"

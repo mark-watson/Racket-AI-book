@@ -1,0 +1,4 @@
+#lang racket/base
+;; The built-in apps. What each one exports is the world's.
+(require "repl.rkt" "clock.rkt" "settings.rkt" "monitor.rkt" "tasks.rkt" "envs.rkt")
+(provide (all-from-out "repl.rkt" "clock.rkt" "settings.rkt" "monitor.rkt" "tasks.rkt" "envs.rkt"))
