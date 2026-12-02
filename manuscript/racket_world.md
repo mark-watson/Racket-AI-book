@@ -588,4 +588,4 @@ I thank Pavel Uvarov and Eduardo Cavazos once more. They designed and built the 
 4. Write an app whose draw handler fails when you press a key. Fix the cause at the REPL and use `window-retry!` to recover.
 5. Write an app that uses `spawn` to call an LLM with code from an earlier chapter. Show the answer when it arrives, and add a button that calls `kill!`. Use `run-in-world` for changes to the window.
 6. Write a palette file modeled on **examples/dusk.rkt** and choose it with `set-theme!`.
-7. Read the source of one Schevana app that this port leaves out, and port it. Credit its authors in your file.
+7. Read the source of one Schevana app that this port leaves out, and port it.
