@@ -361,4 +361,61 @@
   (check-equal? (errors) '())
   (close-all!))
 
+(test-case "mark-info parses HTML and renders cleanly"
+  (define sample-html
+    "<!DOCTYPE html><html><head>
+      <title>Mark Watson: Systems Thinker &amp; Generalist AI Expert</title>
+      <meta name=\"description\" content=\"Systems thinker and AI author with 20+ books and 55 US patents.\">
+      <script type=\"application/ld+json\">
+        {\"name\": \"Mark Watson\", \"jobTitle\": \"Systems Thinker & Generalist AI Expert\",
+         \"sameAs\": [\"https://github.com/mark-watson\", \"https://leanpub.com/u/markwatson\"]}
+      </script>
+     </head><body>
+      <span class=\"stat-number\">40+</span><span class=\"stat-label\">Years in AI</span>
+      <span class=\"stat-number\">55</span><span class=\"stat-label\">US Patents</span>
+      <section id=\"systems\"><h2>Systems Thinking</h2><h3>Neuro-Symbolic</h3><p>Bridging LLMs and knowledge graphs.</p></section>
+     </body></html>")
+  (define info (call 'parse-mark-info sample-html))
+  (check-equal? (hash-ref info 'title) "Mark Watson")
+  (check-equal? (hash-ref info 'stats) '(("40+" . "Years in AI") ("55" . "US Patents")))
+  (check-equal? (length (hash-ref info 'sections)) 1)
+  (check-true (string-contains? (call 'mark-info->text info) "Systems Thinking"))
+  (define w (app-launch! 'mark-info))
+  (window-set! w 'loading? #f)
+  (window-set! w 'info info)
+  (frame!)
+  (check-false (window-error w))
+  (check-equal? (errors) '())
+  (close-all!))
+
+(test-case "flagstaff parses RSS items and renders cleanly"
+  (define sample-rss
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+     <rss version=\"2.0\"><channel><title>Flagstaff Local</title>
+       <item>
+         <title>Snowfall &amp; Trail Conditions on San Francisco Peaks</title>
+         <link>https://azdailysun.com/story-1</link>
+         <pubDate>Tue, 02 Dec 2026 12:00:00 -0700</pubDate>
+         <description><![CDATA[<p>Fresh powder arrived overnight in <b>Flagstaff</b>.</p>]]></description>
+       </item>
+       <item>
+         <title>NAU Hosts Local Science Fair</title>
+         <link>https://azdailysun.com/story-2</link>
+         <pubDate>Tue, 02 Dec 2026 09:30:00 -0700</pubDate>
+         <description>Students from across Coconino County presented projects.</description>
+       </item>
+     </channel></rss>")
+  (define items (call 'parse-rss-items sample-rss "Daily Sun" 'daily-sun))
+  (check-equal? (length items) 2)
+  (check-equal? (call 'news-item-title (car items)) "Snowfall & Trail Conditions on San Francisco Peaks")
+  (check-equal? (call 'news-item-summary (car items)) "Fresh powder arrived overnight in Flagstaff.")
+  (define w (app-launch! 'flagstaff))
+  (window-set! w 'loading? #f)
+  (window-set! w 'items items)
+  (window-set! w 'selected (call 'news-item-id (car items)))
+  (frame!)
+  (check-false (window-error w))
+  (check-equal? (errors) '())
+  (close-all!))
+
 (delete-directory/files home)
