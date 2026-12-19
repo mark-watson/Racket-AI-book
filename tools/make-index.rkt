@@ -19,6 +19,7 @@
 (define chapter-sources
   (hash "tutorial.md"                            '("misc_code")
         "datastores.md"                          '("sparql" "misc_code")
+        "sqlite_agent_memory.md"                 '("sqlite_test")
         "RDF_Datastore_SPARQL_Implementation.md" '("simple_RDF_SPARQL")
         "webscrape.md"                           '("webscrape" "misc_code")
         "lightpanda.md"                          '("lightpanda")
@@ -35,7 +36,8 @@
         "kgn.md"                                 '("kgn" "sparql" "nlp")
         "OPS5_in_Racket.md"                      '("OPS5_in_Racket")
         "Racklog_expert_systems_logic.md"        '("Racklog_expert_systems_logic")
-        "math-pi-e.md"                           '("math-pi-e")))
+        "math-pi-e.md"                           '("math-pi-e")
+        "bridge_game_webkit.md"                  '("Bridge_Game_webkit")))
 
 (define book-files
   (filter (lambda (l) (not (string=? l "")))

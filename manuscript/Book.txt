@@ -2,6 +2,7 @@ preface.md
 PART1.md
 tutorial.md
 datastores.md
+sqlite_agent_memory.md
 RDF_Datastore_SPARQL_Implementation.md
 PART2.md
 webscrape.md
@@ -25,4 +26,5 @@ Racklog_expert_systems_logic.md
 PART6.md
 math-pi-e.md
 racket_world.md
+bridge_game_webkit.md
 conclusion.md

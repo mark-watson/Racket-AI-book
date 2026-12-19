@@ -47,6 +47,7 @@ Part 1, tutorial and datastores:
 
 - misc_code - Short examples for the tutorial chapter: hash tables, HTTP requests, HTML parsing, and SQLite.
 - sparql - A small SPARQL client for querying DBpedia.
+- sqlite_test - A persistent AI agent memory store built on SQLite with FTS5 full-text search, triggers, JSON metadata, and WAL mode.
 - simple_RDF_SPARQL - An RDF datastore with partial SPARQL support, written from scratch.
 
 Part 2, web scraping and browser use:
@@ -80,6 +81,7 @@ Part 5, rule based systems:
 Part 6, miscellaneous:
 
 - math-pi-e - Fourteen classical algorithms for computing pi and e in exact arithmetic.
+- Bridge_Game_webkit - A rubber bridge game with heuristic AI bidding and card play, rubber scoring, and a native macOS WebKit UI via FFI.
 
 The repository also has a few examples that are not covered by a chapter yet (for example **genetic_programming**, **pdf_chat**, and the two web search wrappers). The file **source-code/README.md** lists every directory with the packages and API keys it needs.
 
