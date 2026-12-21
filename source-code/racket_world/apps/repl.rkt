@@ -554,9 +554,12 @@
   (case (env-kind e)
     [(root)
      (add-info! r "Every window, color and key here is a live Racket value. Try:")
-     (for ([l '("(clock)" "(set-theme! 'accent #xff9e64)" "(set-style! 'spine)" "(windows)")]
-           [c '("; an app is a procedure" "; recolor the world"
-                "; another look; (styles) lists them" "; live, not a copy")])
+     (for ([l '("(clock)" "(reminders)" "(recent-calendar)" "(recent-email)"
+                "(set-theme! 'accent #xff9e64)" "(set-style! 'spine)" "(windows)")]
+           [c '("; an app is a procedure" "; Mac reminders over iMCP"
+                "; Mac calendar events over iMCP" "; recent Mac mail over iMCP"
+                "; recolor the world" "; another look; (styles) lists them"
+                "; live, not a copy")])
        (define head (string-append "   " l (make-string (max 1 (- 36 (string-length l))) #\space)))
        (add-line! r (string-append head c)
                   (append (map (lambda (s) (list (+ 3 (car s)) (+ 3 (cadr s)) (caddr s))) (syntax-spans l))
